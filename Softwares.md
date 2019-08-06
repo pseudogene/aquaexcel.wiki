@@ -1,0 +1,70 @@
+### Softwares
+
+#### Sequence quality
+ * [fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+
+#### Unspliced and spliced sequence alignments
+ * [trim galore](https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
+ * [bwa](https://github.com/lh3/bwa)
+ * [minimap2](https://lh3.github.io/minimap2/)
+ * [hisat2](https://ccb.jhu.edu/software/hisat2/manual.shtml)
+ * [samtools](https://www.htslib.org/)
+
+### Variation calling
+ * [freebayes](https://github.com/ekg/freebayes#readme)
+
+#### RNA-Seq expression measurement
+ * [RSEM](https://deweylab.github.io/RSEM/)
+
+#### Genome assembly with short and long reads
+ * [spades](http://cab.spbu.ru/software/spades/)
+ * [miniasm](https://github.com/lh3/miniasm)
+ * [wtdbg2](https://github.com/ruanjue/wtdbg2)
+ * [racon](https://github.com/isovic/racon)
+ * [pilon](https://github.com/broadinstitute/pilon/wiki)
+
+
+### Cloud access
+
+``
+AMI
+```
+
+
+### Full installation
+
+Based on a clean distribution of [Ubuntu](https://ubuntu.com/download) 19.04
+
+```
+apt update
+apt install -y gcc cmake
+apt install -y bwa hisat2 samtools freebayes spades miniasm rsem fastqc cutadapt
+
+curl -fsSL https://github.com/FelixKrueger/TrimGalore/archive/0.6.0.tar.gz -o trim_galore.tar.gz
+tar xzf trim_galore.tar.gz
+cp TrimGalore-0.6.0/trim_galore /usr/local/bin/
+rm -rf trim_galore.tar.gz TrimGalore-0.6.0/
+
+curl -fsSL https://github.com/broadinstitute/pilon/releases/download/v1.23/pilon-1.23.jar -o pilon.jar
+mv pilon.jar /usr/local/bin/
+#java -Xmx16G -jar /usr/local/bin/pilon.jar
+
+curl -fsSL https://github.com/isovic/racon/releases/download/1.4.3/racon-v1.4.3.tar.gz -o racon-v1.4.3.tar.gz
+tar xzf racon-v1.4.3.tar.gz
+cd racon-v1.4.3
+cmake -DCMAKE_BUILD_TYPE=Release
+make
+make install
+cd ..
+rm -rf racon-v1.4.3.tar.gz racon-v1.4.3/
+
+curl -L https://github.com/lh3/minimap2/releases/download/v2.17/minimap2-2.17_x64-linux.tar.bz2 | tar -jxvf -
+cp minimap2-2.17_x64-linux/minimap2 /usr/local/bin/
+rm -rf minimap2-2.17_x64-linux
+
+curl -fsSL https://github.com/ruanjue/wtdbg2/releases/download/v2.4/wtdbg-2.4_x64_linux.tar.gz -o wtdbg-2.4_x64_linux.tar.gz
+tar xzf wtdbg-2.4_x64_linux.tar.gz
+cp wtdbg-2.4_x64_linux/* /usr/local/bin/
+cp wtdbg-2.4_x64_linux/scripts/* /usr/local/bin/
+rm -rf wtdbg-2.4_x64_linux.tar.gz wtdbg-2.4_x64_linux
+```
