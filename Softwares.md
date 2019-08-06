@@ -1,9 +1,7 @@
-### Softwares
-
-#### Sequence quality
+### Sequence quality
  * [fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 
-#### Unspliced and spliced sequence alignments
+### Unspliced and spliced sequence alignments
  * [trim galore](https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)
  * [bwa](https://github.com/lh3/bwa)
  * [minimap2](https://lh3.github.io/minimap2/)
@@ -16,7 +14,7 @@
 #### RNA-Seq expression measurement
  * [RSEM](https://deweylab.github.io/RSEM/)
 
-#### Genome assembly with short and long reads
+### Genome assembly with short and long reads
  * [spades](http://cab.spbu.ru/software/spades/)
  * [miniasm](https://github.com/lh3/miniasm)
  * [wtdbg2](https://github.com/ruanjue/wtdbg2)
@@ -26,16 +24,15 @@
 
 ### Cloud access
 
-``
+```
 AMI
 ```
-
 
 ### Full installation
 
 Based on a clean distribution of [Ubuntu](https://ubuntu.com/download) 19.04
 
-```
+```sh
 apt update
 apt install -y gcc cmake
 apt install -y bwa hisat2 samtools freebayes spades miniasm rsem fastqc cutadapt
