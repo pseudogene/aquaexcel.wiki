@@ -3,7 +3,7 @@
 
 **Workshop 2: Basic scripting**<br>How to write reusable data analysis scripts
 
-**[Workshop 3: Remote computing](wiki/Workshop-3:-Remote-computing)**<br>How is bioinformatics practiced.
+**[Workshop 3: Remote computing](Workshop-3:-Remote-computing)**<br>How is bioinformatics practiced.
 
 **Workshop 4: Cloud computing**<br>
 
