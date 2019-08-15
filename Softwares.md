@@ -1,3 +1,18 @@
+## Clients (for students)
+
+### Windows users
+ * [MobaXterm](https://mobaxterm.mobatek.net/): Enhanced terminal for Windows - [Download](https://mobaxterm.mobatek.net/download-home-edition.html)
+ * [Filezilla](https://filezilla-project.org/) client for supports FTP, and SFTP upload/download - [Download](https://filezilla-project.org/download.php?type=client)
+ * [Integrative Genomics Viewer](http://software.broadinstitute.org/software/igv/) (IGV) high-performance visualization tool for interactive exploration of large, integrated genomic datasets - [Download](http://software.broadinstitute.org/software/igv/download)
+
+### Mac users
+ * [Filezilla](https://filezilla-project.org/) client for supports FTP, and SFTP upload/download - [Download](https://filezilla-project.org/download.php?type=client)
+ * [Integrative Genomics Viewer](http://software.broadinstitute.org/software/igv/) (IGV) high-performance visualization tool for interactive exploration of large, integrated genomic datasets - [Download](http://software.broadinstitute.org/software/igv/download)
+
+
+
+## Servers (for teachers)
+
 ### Sequence quality
  * [fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 
@@ -11,7 +26,7 @@
 ### Variation calling
  * [freebayes](https://github.com/ekg/freebayes#readme)
 
-#### RNA-Seq expression measurement
+### RNA-Seq expression measurement
  * [RSEM](https://deweylab.github.io/RSEM/)
 
 ### Genome assembly with short and long reads
