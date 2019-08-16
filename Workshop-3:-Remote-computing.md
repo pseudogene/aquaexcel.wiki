@@ -22,13 +22,13 @@
    - **Grid computing**. A grid is simply many computers which together might solve a given problem/crunch data. The fundamental difference between a grid and a cluster is that in a grid each node is relatively independent of others; problems are solved in a divide and conquer fashion.
      - ideal for long tasks with variable requirement (CPU, memory etc.): not massivement parallel
 
-![data_centre](data_centres.jpg)
+![data_centre](images/data_centres.jpg)
 
 ## How does that work
 
 Using a client software to connect to the remote server/service and works as if you were on your local computer: e.g. using **Gmail**. Your internet browser relay all your action/command to a remote server that store, send or receive email. You only consult the results.
 
-![runs](remote_runs.png)
+![runs](images/remote_runs.png)
 
 ## Remote access login
 
@@ -69,6 +69,78 @@ Similarly, out can upload and download file using FTP (File Transport Protocol) 
  2. Enter your password.
  3. Run the desired program.
  4. Type `exit` to disconnect and logout.
+
+### Advanced SSH Usage
+
+Modern processing power combined with automated scripts make brute forcing a password-protected account very possible. SSH keys prove to be a reliable and secure alternative.
+
+SSH key pairs are two cryptographically secure keys that can be used to authenticate a client to an SSH server. Each key pair consists of a public key and a private key.
+
+The private key is retained by the client and should be kept absolutely secret. Any compromise of the private key will allow the attacker to log into servers that are configured with the associated public key without additional authentication. As an additional precaution, the key can be encrypted on disk with a passphrase.
+
+The associated public key can be shared freely without any negative consequences. The public key can be used to encrypt messages that only the private key can decrypt. This property is employed as a way of authenticating using the key pair.
+
+When a client attempts to authenticate using SSH keys, the server can test the client on whether they are in possession of the private key. If the client can prove that it owns the private key, a shell session is spawned or the requested command is executed.
+
+#### How To Create SSH Keys
+
+The first step to configure SSH key authentication to your server is to generate an SSH key pair on your local computer by typing:
+
+```
+ssh-keygen
+```
+
+```
+Generating public/private rsa key pair.
+Enter file in which to save the key (/home/username/.ssh/id_rsa):
+
+Created directory '/home/username/.ssh'.
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again: 
+```
+
+Next, you will be prompted to enter a passphrase for the key. This is an optional passphrase that can be used to encrypt the private key file on disk.
+
+```
+Your identification has been saved in /home/username/.ssh/id_rsa.
+Your public key has been saved in /home/username/.ssh/id_rsa.pub.
+```
+
+#### Copying your Public Key Manually
+
+The content of your `id_rsa.pub` file will have to be added to a file at `~/.ssh/authorized_keys` on your remote machine.
+
+To display the content of your `id_rsa.pub` key, type this into your local computer:
+
+```
+cat ~/.ssh/id_rsa.pub
+```
+
+You will see the key's content, which may look something like this:
+
+```
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCqql6MzstZYh1TmWWv11q5O3pISj2ZFl9HgH1JLknLLx44+tXfJ7mIrKNxOOwxIxvcBF8PXSYvobFYEZjGIVCEAjrUzLiIxbyCoxVyle7Q+bqgZ8SeeM8wzytsY+dVGcBxF6N4JS+zVk5eMcV385gG3Y6ON3EG112n6d+SMXY0OEBIcO6x+PnUSGHrSgpBgX7Ks1r7xqFa7heJLLt2wWwkARptX7udSq05paBhcpB0pHtA1Rfz3K2B+ZVIpSDfki9UVKzT8JUmwW6NNzSgxUfQHGwnW7kj4jp4AT0VZk3ADw497M2G/12N0PPB5CnhHf7ovgy6nL1ikrygTKRFmNZISvAcywB9GVqNAVE+ZHDSCuURNsAInVzgYo9xgJDW8wUw2o8U77+xiFxgI5QSZX3Iq7YLMgeksaO4rBJEa54k8m5wEiEE1nUhLuJ0X/vh2xPff6SQ1BL/zkOhvJCACK6Vb15mDOeCSq54Cr7kvS46itMosi/uS66+PujOO+xt/2FWYepz6ZlN70bRly57Q06J+ZJoc9FfBCbCyYH7U/ASsmY095ywPsBo1XQ9PqhnN1/YOorJ068foQDNVpm146mUpILVxmq41Cj55YKHEazXGsdBIbXWhcrRf4G2fJLRcGUr9q8/lERo9oxRm5JFX6TCmj6kmiFqv+Ow9gI0x8GvaQ== demo@test
+```
+
+Access your remote host using password method. Once you have access to your account on the remote server, you should make sure the `~/.ssh` directory is created. This command will create the directory if necessary, or do nothing if it already exists:
+
+```
+mkdir -p ~/.ssh
+```
+
+Now, you can create or modify the authorized_keys file within this directory. You can add the contents of your `id_rsa.pub` file to the end of the `authorized_keys` file, creating it if necessary, using this:
+
+```
+echo "public_key_string" >> ~/.ssh/authorized_keys
+```
+
+In the above command, substitute the `public_key_string` with the output from the cat `~/.ssh/id_rsa.pub` command that you executed on your local system. It should start with `ssh-rsa AAAA....`
+
+If this works, you can move on to try to authenticate without a password.
+
+```
+ssh remote_username@remote_host
+```
 
 
 ## Grid or Cloud computing - how to run a basic process: `screen`

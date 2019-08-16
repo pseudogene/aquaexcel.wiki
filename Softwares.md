@@ -22,6 +22,7 @@
  * [minimap2](https://lh3.github.io/minimap2/)
  * [hisat2](https://ccb.jhu.edu/software/hisat2/manual.shtml)
  * [samtools](https://www.htslib.org/)
+ * [Picard](https://github.com/broadinstitute/picard)
 
 ### Variation calling
  * [freebayes](https://github.com/ekg/freebayes#readme)
@@ -60,6 +61,10 @@ rm -rf trim_galore.tar.gz TrimGalore-0.6.0/
 curl -fsSL https://github.com/broadinstitute/pilon/releases/download/v1.23/pilon-1.23.jar -o pilon.jar
 mv pilon.jar /usr/local/bin/
 #java -Xmx16G -jar /usr/local/bin/pilon.jar
+
+curl -fsSL https://github.com/broadinstitute/picard/releases/download/2.20.5/picard.jar -o picard.jar
+mv picard.jar/usr/local/bin/
+#java -Xmx16G -jar /usr/local/bin/picard.jar
 
 curl -fsSL https://github.com/isovic/racon/releases/download/1.4.3/racon-v1.4.3.tar.gz -o racon-v1.4.3.tar.gz
 tar xzf racon-v1.4.3.tar.gz
