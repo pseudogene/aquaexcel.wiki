@@ -67,15 +67,37 @@ Reference: [Illumina SBS Technology](https://www.illumina.com/science/technology
 
 [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) provides a simple way to do some quality control checks on raw sequence data coming from high throughput sequencing platforms. It provides a graphic interface for local run (on your laptops) and command line interface for pipelines or remote computing.
 
-![](images/good.png)
-![](images/bad.png)
-![](images/pacbio.png)
+![good](images/good.png)
+![bad](images/bad.png)
+![pacbio](images/pacbio.png)
 
 [Download fastqc](https://github.com/s-andrews/FastQC)
 
 ##### Try Fastq on the command line...
 
+```
+fastqc /media/aquaexcel/<...>.fq.gz --outdir home/
+multiqc home/*_fastqc.zip
+```
 
+#### Improving the quality of sequences
 
-## Best practive
+ * Filtering of sequences
+    * with small mean quality score
+    * too small
+    * with too many N bases
+    * based on their GC content
+    * ...
+ * Cutting/Trimming sequences
+    * from low quality score parts
+    * tails
+    * ...
 
+```
+trim_galore -q 20 /media/aquaexcel/<...>.fq.gz
+```
+
+#### Key points
+ * Run quality control on every sequencing dataset before any other analyses
+ * Choose QC parameters carefully
+ * Re-run FastQC to check the impact of the quality control

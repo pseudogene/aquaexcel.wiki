@@ -8,7 +8,7 @@ Biology, computational biology, bioinformatics, genomics, genetics are fields wi
 
 ![ngs map read file formats](images/ngs_map_read_file_formats.png)
 
-(c) Bioinformatics at COMAV
+<small>(c) Bioinformatics at COMAV</small>
 
 ## The classics
 
@@ -73,7 +73,7 @@ In this file every sequence has 4 lines. In the first line we get the sequence n
 
 ### Genbank
 
-One sequence in GenBank format starts with a line containing the word LOCUS and a number of annotation lines. The start of the sequence is marked by a line containing `ORIGIN` and the end of the sequence is marked by two slashes (`//`).
+One sequence in GenBank format starts with a line containing the word `LOCUS` and a number of annotation lines. The start of the sequence is marked by a line containing `ORIGIN` and the end of the sequence is marked by two slashes (`//`).
 
 An example sequence in GenBank format is:
 
@@ -144,6 +144,96 @@ This is what the alignment section of a SAM file looks like:
  9:21597+10M2I25M:R:-209	83	1	21678	0	8M2I27M	=	21469	-244	CACCACATCACATATACCAAGCCTGGCTGTGTCTTCT	<;9<<5><<<<><<<>><<><>><9>><>>>9>>><>	XT:A:R	NM:i:2	SM:i:0	AM:i:0	X0:i:5	X1:i:0	XM:i:0	XO:i:1	XG:i:2	MD:Z:35
 ```
 
+##### `FLAG` field
+
+The FLAG field encodes various pieces of information about the individual read, which is particularly important for PE reads. It contains an integer that is generated from a sequence of Boolean bits (0, 1). This way, answers to multiple binary (Yes/No) questions can be compactly stored as a series of bits, where each of the single bits can be addressed and assigned separately.
+
+The following table gives an overview of the different properties that can be encoded in the FLAG field. The developers of the SAM format and samtools tend to use the hexadecimal encoding as a means to refer to the different bits in their documentation. The value of the FLAG field in a given SAM file, however, will always be the decimal representation of the sum of the underlying binary values (as shown in Table below, row 2).
+
+![SAM flag](images/sam_flag.png)
+<small>From [tutorial](http://chagall.med.cornell.edu/RNASEQcourse/Intro2RNAseq.pdf) by Friederike D&uuml;ndar, Luce Skrabanek, and Paul Zumbo</small>
+
+In a run with single reads, the flags you most commonly see are:
+
+- 0: This read has been mapped to the forward strand. (None of the bit-wise flags have been set.)
+- 4: The read is unmapped (`0x4` is set).
+- 16: The read is mapped to the reverse strand (`0x10` is set)
+
+(`0x100`, `0x200` and `0x400` are not used by most aligners/mappers, but could, in principle be set for single reads.) Some common `FLAG` values that you may see in a PE experiment include:
+
+
+|                     |                                      |
+----------------------|---------------------------------------
+|**69** (= 1 + 4 + 64) | The read is paired, is the first read in the pair, and is unmapped.|
+|**77** (= 1 + 4 + 8 + 64) | The read is paired, is the first read in the pair, both are unmapped.|
+|**83** (= 1 + 2 + 16 + 64) | The read is paired, mapped in a proper pair, is the first read in the pair, and it is mapped to the reverse strand.|
+|**99** (= 1 + 2 + 32 + 64) | The read is paired, mapped in a proper pair, is the first read in the pair, and its mate is mapped to the reverse strand.|
+|**133** (= 1 + 4 + 128) | The read is paired, is the second read in the pair, and it is unmapped.|
+|**137** (= 1 + 8 + 128) | The read is paired, is the second read in the pair, and it is mapped while its mate is not.|
+|**141** (= 1 + 4 + 8 + 128) | The read is paired, is the second read in the pair, but both are unmapped.|
+|**147** (= 1 + 2 + 16 + 128) | The read is paired, mapped in a proper pair, is the second read in the pair, and mapped to the reverse strand.|
+|**163** (= 1 + 2 + 32 + 128) | The read is paired, mapped in a proper pair, is the second read in the pair, and its mate is mapped to the reverse strand.|
+
+A useful website for quickly translating the FLAG integers into plain English explanations like the ones shown above is: [https://broadinstitute.github.io/picard/explain-flags.html](https://broadinstitute.github.io/picard/explain-flags.html)
+
+##### `CIGAR` string
+
+`CIGAR` stands for *Concise Idiosyncratic Gapped Alignment Report*. This sixth field of a SAM file
+contains a so-called CIGAR string indicating which operations were necessary to map the read to the reference sequence at that particular locus.
+
+The following operations are defined in CIGAR format (also see figure below):
+
+- **M** - Alignment (can be a sequence match or mismatch!)
+- **I** - Insertion in the read compared to the reference
+- **D** - Deletion in the read compared to the reference
+- **N** - Skipped region from the reference. For mRNA-to-genome alignments, an N operation represents an intron. For other types of alignments, the interpretation of N is not defined.
+- **S** - Soft clipping (clipped sequences are present in read); S may only have H operations between them and the ends of the string
+- **H** - Hard clipping (clipped sequences are NOT present in the alignment record); can only be present as the first and/or last operation
+- **P** - Padding (silent deletion from padded reference)
+- **=** - Sequence match (not widely used)
+- **X** - Sequence mismatch (not widely used)
+
+The sum of lengths of the **M**, **I**, **S**, **=**, **X** operations must equal the length of the read. Here are some examples:
+
+
+![CIGAR](images/cigar.png)
+<small>From [tutorial](http://chagall.med.cornell.edu/RNASEQcourse/Intro2RNAseq.pdf) by Friederike D&uuml;ndar, Luce Skrabanek, and Paul Zumbo.</small>
+
+##### Optional fields
+
+Following the eleven mandatory SAM file fields, the optional fields are presented as key-value
+pairs in the format of `<TAG>:<TYPE>:<VALUE>`, where `TYPE` is one of:
+
+- `A` - Character
+- `i` - Integer
+- `f` - Float number
+- `Z` - String
+- `H` - Hex string
+
+The information stored in these optional fields will vary widely depending on the mapper and new tags can be added freely. In addition, reads within the same SAM file may have different numbers of optional fields, depending on the program that generated the SAM file. Commonly used optional tags include:
+
+- `AS:i` - Alignment score
+- `BC:Z` - Barcode sequence
+- `HI:i` - Match is i-th hit to the read
+- `NH:i` - Number of reported alignments for the query sequence
+- `NM:i` - Edit distance of the query to the reference
+- `MD:Z` - String that contains the exact positions of mismatches (should complement the CIGAR string)
+- `RG:Z` - Read group (should match the entry after ID if @RG is present in the header.
+
+Thus, for example, we can use the NM:i:0 tag to select only those reads which map perfectly to the reference(i.e., have no mismatches). While the optional fields listed above are fairly standardized, tags that begin with `X`, `Y`, and `Z` are reserved for particularly free usage and will never be part of the official SAM file format specifications. `XS`, for example, is used by TopHat (an RNA-seq analysis tool we will discuss later) to encode the strand information (e.g., `XS:A:+`) while Bowtie2 and BWA use `XS:i:` for reads with multiple alignments to store the alignment score for the next-best-scoring alignment (e.g., `XS:i:30`).
+
+
+##### Manipulating SAM/BAM datasets
+
+We support four major toolsets for processing of SAM/BAM datasets:
+
+ * [DeepTools](https://deeptools.readthedocs.io) - a suite of user-friendly tools for the visualization, quality control and normalization of data from deep-sequencing DNA sequencing experiments.
+ * [SAMtools](http://www.htslib.org/) - various utilities for manipulating alignments in the SAM/BAM format, including sorting, merging, indexing and generating alignments in a per-position format.
+ * [BAMtools](https://github.com/pezmaster31/bamtools/wiki/Tutorial_Toolkit_BamTools-1.0.pdf) - a toolkit for reading, writing, and manipulating BAM (genome alignment) files.
+ * [Picard](https://broadinstitute.github.io/picard/) - a set of Java tools for manipulating high-throughput sequencing data (HTS) data and formats.
+
+
+
 Complete example: [Tiki Wiki CMS Groupware](https://davetang.org/wiki/tiki-index.php?page=SAM)
 
 Full [BAM/SAM Specification](https://samtools.github.io/hts-specs/SAMv1.pdf).
@@ -153,7 +243,7 @@ BAM file ares **mostly** compressed SAM files.
 
 ### VCF
 
-VCF is a text file format (most likely stored in a compressed manner).  It contains meta-information lines, a headerline, and then data lines each containing information about a position in the genome.  The format also has the abilityto contain genotype information on samples for each position.
+VCF is a text file format (most likely stored in a compressed manner).  It contains meta-information lines, a header line, and then data lines each containing information about a position in the genome. The format also has the ability to contain genotype information on samples for each position.
 
 ```
 ##fileformat=VCFv4.0
