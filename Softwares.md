@@ -37,6 +37,13 @@
  * [racon](https://github.com/isovic/racon)
  * [pilon](https://github.com/broadinstitute/pilon/wiki)
 
+### 16S analyses
+ * [mothur](https://github.com/mothur/mothur)
+ * [Krona](https://github.com/marbl/Krona)
+
+### GBS/Rad
+ * [stacks](http://catchenlab.life.illinois.edu/stacks/)
+
 
 ### Cloud access
 
@@ -51,7 +58,7 @@ Based on a clean distribution of [Ubuntu](https://ubuntu.com/download) 19.04
 ```sh
 apt update
 apt install -y gcc cmake
-apt install -y bwa hisat2 samtools freebayes spades miniasm rsem fastqc cutadapt
+apt install -y bwa hisat2 samtools freebayes spades miniasm rsem fastqc cutadapt mothur vsearch
 
 curl -fsSL https://github.com/FelixKrueger/TrimGalore/archive/0.6.0.tar.gz -o trim_galore.tar.gz
 tar xzf trim_galore.tar.gz
@@ -84,4 +91,24 @@ tar xzf wtdbg-2.4_x64_linux.tar.gz
 cp wtdbg-2.4_x64_linux/* /usr/local/bin/
 cp wtdbg-2.4_x64_linux/scripts/* /usr/local/bin/
 rm -rf wtdbg-2.4_x64_linux.tar.gz wtdbg-2.4_x64_linux
+
+curl -fsSL https://github.com/marbl/Krona/archive/v2.7.1.tar.gz -o v2.7.1.tar.gz
+tar xfz v2.7.1.tar.gz 
+cd Krona-2.7.1/KronaTools
+./install.pl
+cd ../..
+rm -rf v2.7.1.tar.gz Krona-2.7.1
+
+curl https://raw.githubusercontent.com/accaldwell/mothur_krona/master/mothur_krona_XML.py > /usr/local/bin/mothur_krona_XML.py
+chmod 755 /usr/local/bin/mothur_krona_XML.py
+pip install lxml
+
+curl -fsSL http://catchenlab.life.illinois.edu/stacks/source/stacks-2.41.tar.gz -o stacks-2.41.tar.gz
+tar xfz stacks-2.41.tar.gz
+cd stacks-2.41
+./configure
+make -j 8
+make install
+cd ..
+rm -rf stacks-2.41.tar.gz stacks-2.41
 ```
