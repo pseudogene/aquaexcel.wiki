@@ -21,7 +21,7 @@
 
 **Workshop 11: RNA-Seq expression measurement**<br>Learn to perform RNA-Seq data analyses
 
-**[[Workshop 12: Marker development (GBS/RAD-Seq)]]**<br>
+**[[Workshop 12: Markers development]]**<br>GBS/RAD-Seq
 
 **Workshop 13/14: Genome assembly**<br>with short and long reads
 

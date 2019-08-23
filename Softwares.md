@@ -59,6 +59,7 @@ Based on a clean distribution of [Ubuntu](https://ubuntu.com/download) 19.04
 apt update
 apt install -y gcc cmake
 apt install -y bwa hisat2 samtools freebayes spades miniasm rsem fastqc cutadapt mothur vsearch
+#apt-get install -y build-essential autoconf automake make g++ libz-dev
 
 curl -fsSL https://github.com/FelixKrueger/TrimGalore/archive/0.6.0.tar.gz -o trim_galore.tar.gz
 tar xzf trim_galore.tar.gz
