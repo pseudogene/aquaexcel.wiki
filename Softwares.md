@@ -29,6 +29,7 @@
 
 ### RNA-Seq expression measurement
  * [RSEM](https://deweylab.github.io/RSEM/)
+ * [subread](http://subread.sourceforge.net/)
 
 ### Genome assembly with short and long reads
  * [spades](http://cab.spbu.ru/software/spades/)
@@ -59,7 +60,7 @@ Based on a clean distribution of [Ubuntu](https://ubuntu.com/download) 19.04
 apt update
 apt install -y gcc cmake
 apt install -y bwa hisat2 samtools freebayes spades miniasm rsem fastqc cutadapt mothur vsearch
-#apt-get install -y build-essential autoconf automake make g++ libz-dev
+apt-get install -y python-pip autoconf automake make g++ libz-dev
 
 curl -fsSL https://github.com/FelixKrueger/TrimGalore/archive/0.6.0.tar.gz -o trim_galore.tar.gz
 tar xzf trim_galore.tar.gz
@@ -71,7 +72,7 @@ mv pilon.jar /usr/local/bin/
 #java -Xmx16G -jar /usr/local/bin/pilon.jar
 
 curl -fsSL https://github.com/broadinstitute/picard/releases/download/2.20.5/picard.jar -o picard.jar
-mv picard.jar/usr/local/bin/
+mv picard.jar /usr/local/bin/
 #java -Xmx16G -jar /usr/local/bin/picard.jar
 
 curl -fsSL https://github.com/isovic/racon/releases/download/1.4.3/racon-v1.4.3.tar.gz -o racon-v1.4.3.tar.gz
@@ -92,6 +93,12 @@ tar xzf wtdbg-2.4_x64_linux.tar.gz
 cp wtdbg-2.4_x64_linux/* /usr/local/bin/
 cp wtdbg-2.4_x64_linux/scripts/* /usr/local/bin/
 rm -rf wtdbg-2.4_x64_linux.tar.gz wtdbg-2.4_x64_linux
+
+curl -fsSL https://sourceforge.net/projects/subread/files/subread-1.6.5/subread-1.6.5-Linux-x86_64.tar.gz/download -o subread-1.6.5-Linux-x86_64.tar.gz
+tar xzf subread-1.6.5-Linux-x86_64.tar.gz
+cp subread-1.6.5-Linux-x86_64/bin/utilities/* /usr/local/bin/
+cp subread-1.6.5-Linux-x86_64/bin/* /usr/local/bin/
+rm -rf subread-1.6.5-Linux-x86_64.tar.gz subread-1.6.5-Linux-x86_64
 
 curl -fsSL https://github.com/marbl/Krona/archive/v2.7.1.tar.gz -o v2.7.1.tar.gz
 tar xfz v2.7.1.tar.gz 
