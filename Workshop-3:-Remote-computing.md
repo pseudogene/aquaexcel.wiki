@@ -7,16 +7,16 @@
 ```sh
 { echo -n "scale=50;"; seq 1 2 200 | xargs -n1 -I{} echo '(16*(1/5)^{}/{}-4*(1/239)^{}/{})';} | paste -sd-+ - | bc -l
 ```
- 
+
  - Your local processor did the calculation. If calculation was more complex, it would have run for longer, possible for days.
- 
+
    - Cannot stop your laptop
    - Possibly block any other tasks...
 
  - Idea: **delegate** (have someone else to do it for you)
    - **Colleague computer** (*not recommended)
    - **Cluster computing** - conceptually it is essentially smashing up many machines to make a really big & powerful one. Those remote computers share physical resources: CPU, Storage, Memory etc.
-     - ideal for task that can be break in smaller smaller independent/parallel actions: e.g. BLAST (each CPU align a subset of the sequences or database)
+     - ideal for task that can be break in smaller independent/parallel actions: e.g. BLAST (each CPU align a subset of the sequences or database)
    - **Cloud computing** is simply an aggregate of computing power. Remote (virtual) computers share some resources: Each computer has independent CPU and memory.
      - not just raw computing, also entire services, or storage...
    - **Grid computing**. A grid is simply many computers which together might solve a given problem/crunch data. The fundamental difference between a grid and a cluster is that in a grid each node is relatively independent of others; problems are solved in a divide and conquer fashion.
@@ -96,7 +96,7 @@ Enter file in which to save the key (/home/username/.ssh/id_rsa):
 
 Created directory '/home/username/.ssh'.
 Enter passphrase (empty for no passphrase):
-Enter same passphrase again: 
+Enter same passphrase again:
 ```
 
 Next, you will be prompted to enter a passphrase for the key. This is an optional passphrase that can be used to encrypt the private key file on disk.
