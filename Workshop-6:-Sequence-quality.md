@@ -76,8 +76,7 @@ Reference: [Illumina SBS Technology](https://www.illumina.com/science/technology
 ##### Try Fastq on the command line...
 
 ```
-fastqc /media/aquaexcel/<...>.fq.gz --outdir home/
-multiqc home/*_fastqc.zip
+fastqc --outdir out /media/aquaexcel/<...>.fq.gz
 ```
 
 #### Improving the quality of sequences
