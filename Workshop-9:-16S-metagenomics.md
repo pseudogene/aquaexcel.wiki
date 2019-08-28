@@ -4,7 +4,7 @@
 
 The overall 16S metagenomic analyses is quite fastidious:
 
-![Scheme to sum up the analysis](images/16s-scheme.png)
+![Scheme to sum up the analysis](images/16S-scheme.png)
 
 Check [Galaxy tutorials](https://training.galaxyproject.org/training-material/topics/metagenomics/tutorials/mothur-miseq-sop/tutorial.html) to learn more in detail of how to analyze metagenomics data or the more relaxing [14 parts YouTube](https://www.youtube.com/watch?v=MU8Rn03yNxc) tutorial.
 
